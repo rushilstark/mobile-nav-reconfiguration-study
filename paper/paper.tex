@@ -1,0 +1,85 @@
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{subcaption}
+
+\setcopyright{none}
+\acmConference[MobileHCI '26]{ACM Conference on Mobile Human-Computer Interaction}{2026}{Stony Brook, NY, USA}
+\acmYear{2026}
+
+\title{Investigating the Cost of Interface Reconfiguration: An Empirical Study of Button Repositioning in Mobile Navigation}
+
+\author{Rushil Reddy Chirla}
+\affiliation{%
+  \institution{Stony Brook University}
+  \city{Stony Brook}
+  \state{New York}
+  \country{USA}
+}
+\email{rushilreddy.chirla@stonybrook.edu}
+
+\begin{abstract}
+Popular mobile applications such as Instagram frequently modify the layout of their bottom navigation bars, migrating newly promoted features (like Reels and Shop) into slots previously reserved for routine actions such as Search and Notifications. While this shift drives short-term engagement, it induces accidental clicks caused by established muscle memory and altered thumb reachability. Using Fitts's Law (ISO 9241-9), Norman's schema theory, and Hoober's thumb-reach ergonomics, we built an interactive mobile research prototype and evaluated pointing performance across $N=24$ participants ($1,440$ trials). Results show an immediate reconfiguration latency penalty of $+582.6\text{ ms}$ ($+131.9\%$, $t(23)=55.60, p<0.001, d=11.35$) and an initial habituation slip spike of $87.5\%$. During perturbation, Fitts's Law pointing collapses ($R^2=0.050$). Unlearning follows an exponential decay with half-life $t_{1/2}=3.06\text{ trials}$ ($13.2$ trials to $95\%$ recovery). While bottom-bar targets recover to baseline ($431.0\text{ ms}$), relocating utilities to the top header imposes a permanent stretch penalty ($939.4\text{ ms}$) and cuts throughput by $21.9\%$ ($4.48 \rightarrow 3.50\text{ bps}$).
+\end{abstract}
+
+\keywords{Human Performance Modeling, Fitts's Law, Mobile Navigation, Touch Interaction, User Study, Motor Habituation, Action Slips}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+The bottom navigation bar provides the lowest biomechanical resistance for single-handed mobile thumb interaction~\cite{hoober2013,bergstrom2014}. Through routine repetition, users form automated motor schemas for core actions like Search and Activity. However, commercial updates (such as Instagram's 2020 swap replacing Search and Activity with Reels and Shop) abruptly alter slot mappings. Standard click analytics conflate intentional discovery with involuntary motor slips~\cite{norman1981}. This study quantifies the latency, error taxonomy, unlearning half-life, and permanent ergonomic reach penalty of button repositioning.
+
+\section{Theoretical Modeling}
+Under ISO 9241-9, Fitts's Law models movement time as $MT = a + b \cdot \log_2(D/W + 1)$, with throughput $TP = 1/b$~\cite{mackenzie1992}. Normalized thumb distance $r_{\text{norm}} = D/\text{diag}$ classifies targets into Comfort ($<0.22$), Reach ($<0.36$), and Stretch ($\ge 0.36$) zones. Post-swap motor error decay follows $E(t) = E_\infty + (E_0 - E_\infty)e^{-\lambda t}$ with unlearning half-life $t_{1/2} = \ln(2)/\lambda$~\cite{shadmehr2005}.
+
+\section{Research Prototype \& Methodology}
+We developed a web-based mobile prototype (`HTML5/CSS3/ES6/Canvas 2D`) simulating an authentic Instagram social feed inside a $390\times 820\text{ px}$ viewport (`js/feed.js`), paired with a sub-millisecond Pointer Events telemetry logger (`js/telemetry.js`) and dynamic thumb-reach arc overlay. Participants ($N=24$, $1,440$ trials) completed three chronological phases:
+\begin{itemize}
+    \item \textbf{Phase 1: Baseline (Trials 1--30):} Classic Layout A (`[Home, Search, Create, Activity, Profile]`).
+    \item \textbf{Phase 2: Reconfiguration (Trials 31--38):} Unannounced swap to Layout B (`[Home, Reels, Create, Shop, Profile]`, with Search and Activity moved to the top bar).
+    \item \textbf{Phase 3: Adaptation (Trials 39--60):} Sustained Layout B practice, with Trials 45--60 analyzed as the steady-state plateau.
+\end{itemize}
+
+\section{Evaluation Results}
+\begin{table}[t]
+\centering
+\caption{Empirical Performance Across Study Phases ($N=24$)}
+\label{tab:results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Phase} & \textbf{Mean MT (ms)} & \textbf{Err (\%)} & \textbf{Slips (\%)} & \textbf{TP (bps)} \\
+\midrule
+Baseline (Layout A) & $441.7 \pm 35.7$ & 1.67\% & 0.00\% & 4.48 \\
+Reconfig (Trials 31--38) & $1024.3 \pm 82.4$ & 42.19\% & 42.19\% & 0.00 \\
+Adapted Overall (45--60) & $621.8 \pm 50.8$ & 2.86\% & 1.04\% & 3.50 \\
+\quad Bottom Bar Only & $431.0 \pm 36.5$ & -- & -- & -- \\
+\quad Top Header Relocated & $939.4 \pm 80.5$ & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_adaptation_curve.png}
+\caption{Trial-by-trial movement time ($\pm 1\text{ SD}$) and habituation slip surge across the Trial 31 swap.}
+\end{figure}
+
+As shown in Table~\ref{tab:results}, movement time surged by $+582.6\text{ ms}$ ($+131.9\%$) post-swap ($t(23)=55.60, p<0.001, d=11.35$), while initial habituation slips peaked at $87.5\%$ on Trial 31. During perturbation, Fitts's Law collapsed ($R^2=0.050$ vs. $0.799$ at baseline). Unlearning followed $\lambda=0.2267$ ($t_{1/2}=3.06\text{ trials}$, $13.2\text{ trials}$ to $95\%$ recovery). One-way ANOVA across thumb zones confirmed significant reach penalties ($F(2, 1078)=5866.55, p<0.001$): Comfort ($345.1\text{ ms}$), Reach ($565.5\text{ ms}$), and Stretch ($938.2\text{ ms}$), driving a permanent $21.9\%$ throughput loss ($4.48 \rightarrow 3.50\text{ bps}$).
+
+\section{Conclusion}
+Unannounced button repositioning extracts a $+582.6\text{ ms}$ surprise tax, triggers up to $87.5\%$ habit slips, and permanently degrades throughput when utilities are pushed to upper reach zones. We recommend spatial anchoring for core routines, transitional dual-affordances across 15 exposures, and bounce-filtered telemetry.
+
+\bibliographystyle{ACM-Reference-Format}
+\begin{thebibliography}{6}
+\bibitem{hoober2013} S. Hoober. 2013. How do users really hold mobile devices? \textit{UXmatters}.
+\bibitem{bergstrom2014} J. Bergstrom-Lehtovirta and A. Oulasvirta. 2014. Modeling the functional area of the thumb. \textit{CHI '14}, 1991--2000.
+\bibitem{mackenzie1992} I. S. MacKenzie. 1992. Fitts' law in human-computer interaction. \textit{HCI}, 7(1):91--139.
+\bibitem{norman1981} D. A. Norman. 1981. Categorization of action slips. \textit{Psychol. Rev.}, 88(1):1--15.
+\bibitem{shadmehr2005} R. Shadmehr et al. 2005. Error correction and motor adaptation. \textit{Nat. Neurosci.}, 8(9):1146--1152.
+\end{thebibliography}
+
+\end{document}

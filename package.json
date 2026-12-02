@@ -1,0 +1,21 @@
+{
+  "name": "mobile-nav-reconfiguration-study",
+  "version": "1.0.0",
+  "description": "Investigating the Cost of Interface Reconfiguration: An Empirical Study of Button Repositioning in Mobile",
+  "scripts": {
+    "start": "serve -l 3000 .",
+    "serve:py": "python3 -m http.server 3000",
+    "analyze": "python3 scripts/analyze_study.py",
+    "simulate": "python3 scripts/simulate_study.py"
+  },
+  "keywords": [
+    "human-computer-interaction",
+    "fitts-law",
+    "motor-performance",
+    "mobile-navigation",
+    "touch-interaction",
+    "user-study"
+  ],
+  "author": "Rushil Reddy Chirla",
+  "license": "MIT"
+}

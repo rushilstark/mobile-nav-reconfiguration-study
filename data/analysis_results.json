@@ -1,0 +1,120 @@
+{
+  "sample_size": 24,
+  "total_trials": 1440,
+  "descriptive": {
+    "baseline": {
+      "mean_mt": 441.7,
+      "sd_mt": 35.7,
+      "error_rate_pct": 1.67,
+      "habit_slips_pct": 0.0
+    },
+    "immediate_reconfiguration": {
+      "mean_mt": 1024.3,
+      "sd_mt": 82.4,
+      "error_rate_pct": 42.19,
+      "habit_slips_pct": 42.19
+    },
+    "adapted_plateau": {
+      "mean_mt": 621.8,
+      "sd_mt": 50.8,
+      "bottom_bar_mean_mt": 431.0,
+      "bottom_bar_sd_mt": 36.5,
+      "top_bar_mean_mt": 939.4,
+      "top_bar_sd_mt": 80.5,
+      "error_rate_pct": 2.86,
+      "habit_slips_pct": 1.04
+    }
+  },
+  "hypothesis_tests": {
+    "H1_latency_penalty": {
+      "t": 55.601,
+      "df": 23,
+      "p_val": 5.0566358344370286e-26,
+      "p_formatted": "< 0.001",
+      "mean_diff": 582.68,
+      "cohen_d": 11.349
+    },
+    "H3_overall_adapted_vs_baseline": {
+      "t": 41.936,
+      "df": 23,
+      "p_val": 3.121782103861666e-23,
+      "p_formatted": "< 0.001",
+      "mean_diff": 180.12,
+      "cohen_d": 8.56
+    },
+    "H3_bottom_bar_recovery": {
+      "t": -4.504,
+      "df": 23,
+      "p_val": 0.0001601375441115713,
+      "p_formatted": "< 0.001",
+      "mean_diff": -10.68,
+      "cohen_d": -0.919
+    },
+    "H4_top_bar_relocation_penalty": {
+      "t": 51.06,
+      "df": 23,
+      "p_val": 3.533533506783618e-25,
+      "p_formatted": "< 0.001",
+      "mean_diff": 497.71,
+      "cohen_d": 10.423
+    },
+    "H4_ergonomic_anova": {
+      "F": 5866.55,
+      "df_between": 2,
+      "df_within": 1078,
+      "p_val": 0.0,
+      "p_formatted": "< 0.001"
+    }
+  },
+  "fitts_law_models": {
+    "baseline": {
+      "a": 86.76,
+      "b": 223.13,
+      "r2": 0.7992,
+      "p_val": 2.4602128275496316e-248,
+      "throughput": 4.48
+    },
+    "reconfiguration": {
+      "a": 4296.64,
+      "b": -1006.31,
+      "r2": 0.05,
+      "p_val": 0.018272796699528332,
+      "throughput": 0.0
+    },
+    "adapted": {
+      "a": -3.69,
+      "b": 285.95,
+      "r2": 0.9216,
+      "p_val": 3.0603019814843726e-207,
+      "throughput": 3.5
+    }
+  },
+  "ergonomic_reach_zones": {
+    "comfort": {
+      "mean_mt": 345.1,
+      "sd_mt": 52.0,
+      "error_rate_pct": 1.99,
+      "count": 552
+    },
+    "reach": {
+      "mean_mt": 565.5,
+      "sd_mt": 59.2,
+      "error_rate_pct": 1.96,
+      "count": 408
+    },
+    "stretch": {
+      "mean_mt": 938.2,
+      "sd_mt": 83.1,
+      "error_rate_pct": 2.78,
+      "count": 144
+    }
+  },
+  "adaptation_kinetics": {
+    "peak_slip_pct": 87.5,
+    "fitted_e0": 81.12,
+    "fitted_e_inf": 3.66,
+    "estimated_decay_constant": 0.2267,
+    "half_life_trials": 3.06,
+    "trials_to_95pct_recovery": 13.2
+  }
+}

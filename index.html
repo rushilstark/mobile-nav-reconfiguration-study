@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Investigating Interface Reconfiguration: Mobile Button Repositioning Study</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+</head>
+<body>
+
+  <!-- Top App Bar / Header -->
+  <header class="app-header">
+    <div class="header-title-group">
+      <h1>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Cost of Interface Reconfiguration in Mobile Navigation
+      </h1>
+      <div class="header-badges">
+        <span class="header-badge">HCI User Study</span>
+        <span class="header-badge">Fitts's Law (ISO 9241-9)</span>
+        <span class="header-badge">Motor Habituation & Unlearning</span>
+        <span class="header-badge highlight">Case: Instagram Reels Reconfiguration</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="btn-open-analytics">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Study Protocol & Docs
+      </button>
+      <button class="btn btn-primary" id="btn-export-csv">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export CSV Telemetry
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+
+    <!-- Left Column: Realistic Interactive Mobile Device -->
+    <section class="simulator-panel">
+      <div class="device-frame-wrapper">
+        <div class="phone-frame iphone15" id="phone-frame">
+          <!-- Top Phone Status Bar -->
+          <div class="phone-status-bar">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="status-icons">
+              <span>5G</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <!-- Phone Screen Container -->
+          <div class="phone-screen" id="phone-screen">
+            <!-- Dynamic Prompt HUD -->
+            <div class="prompt-banner" id="prompt-banner">
+              <div class="prompt-hud-header">
+                <span class="badge baseline" id="phase-badge">Baseline Habituation</span>
+                <span class="trial-counter" id="trial-counter">Trial 0 / 60</span>
+              </div>
+              <div class="prompt-text" id="prompt-text">
+                Tap Target: <strong>Search</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Instant Feedback Toast -->
+            <div class="feedback-toast" id="feedback-toast">Feedback message</div>
+
+            <!-- Top Navigation Bar (Logo + Top Icons) -->
+            <header class="top-nav-bar" id="top-nav-bar"></header>
+
+            <!-- Social Media Feed Container -->
+            <div class="feed-container" id="feed-container"></div>
+
+            <!-- Bottom Navigation Bar (Study Apparatus) -->
+            <nav class="bottom-nav-bar" id="bottom-nav-bar"></nav>
+
+            <!-- Ergonomic Thumb Reach Arc Overlay -->
+            <div class="thumb-overlay" id="thumb-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Research Dashboard & Control Center -->
+    <section class="dashboard-panel">
+
+      <!-- Experiment Controls Card -->
+      <div class="panel-card">
+        <div class="card-heading">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Study Controls & Participant Setup
+          </h2>
+          <span style="font-size: 0.8rem; color: var(--text-dim);">ISO 9241-9 & Motor Schema Protocol</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label for="select-handedness">Handedness & Grip</label>
+            <select id="select-handedness" class="select-input">
+              <option value="right" selected>Right-Handed Thumb</option>
+              <option value="left">Left-Handed Thumb</option>
+              <option value="both">Two-Handed Index</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="select-grip">Grip Style</label>
+            <select id="select-grip" class="select-input">
+              <option value="one_handed_thumb">One-Handed Thumb (Cradle)</option>
+              <option value="two_handed_index">Two-Handed (Index Pointer)</option>
+              <option value="two_handed_thumbs">Two-Handed (Dual Thumbs)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="select-device">Device Frame</label>
+            <select id="select-device" class="select-input">
+              <option value="iphone15" selected>iPhone 15 Pro (390x820)</option>
+              <option value="pixel8">Google Pixel 8</option>
+              <option value="flat">Borderless Mobile</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="select-layout-manual">Navigation Layout Mode</label>
+            <select id="select-layout-manual" class="select-input">
+              <option value="layout_a" selected>Classic Layout A (Search in Slot 2)</option>
+              <option value="layout_b">Reels Swap Layout B (Search to Top)</option>
+              <option value="layout_c">Corner Swap Layout C (Search to Slot 5)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="select-protocol-mode">Study Protocol Length</label>
+            <select id="select-protocol-mode" class="select-input">
+              <option value="60" selected>Full Study (60 Trials: 30 + 30)</option>
+              <option value="20">Quick Live Demo (20 Trials: 10 + 10)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-thumb-reach">
+              Show Thumb Reach Arcs (Hoober's 49%)
+            </label>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btn-start-study">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Start Human User Study
+          </button>
+          <button class="btn btn-danger" id="btn-stop-study" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12"/></svg>
+            Stop Study
+          </button>
+          <button class="btn btn-secondary" id="btn-simulate-one">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Simulate 1 Subject
+          </button>
+          <button class="btn btn-secondary" id="btn-simulate-cohort">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Simulate Cohort (N=12)
+          </button>
+          <button class="btn btn-secondary" id="btn-export-json">JSON</button>
+          <button class="btn btn-secondary" id="btn-clear-data" style="color: #f87171;">Clear Data</button>
+        </div>
+      </div>
+
+      <!-- Real-Time Empirical Metrics Summary Grid -->
+      <div class="panel-card">
+        <div class="card-heading">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Empirical Results & Motor Performance Metrics
+          </h2>
+          <span style="font-size: 0.8rem; color: var(--accent-green); font-weight: 600;" id="val-p-value">Awaiting Data</span>
+        </div>
+
+        <div class="metrics-summary-grid">
+          <div class="metric-tile">
+            <span class="metric-label">Baseline MT</span>
+            <span class="metric-val" id="val-baseline-mt">--</span>
+            <span class="metric-sub">Habituated speed</span>
+          </div>
+
+          <div class="metric-tile highlight">
+            <span class="metric-label">Reconfigured MT</span>
+            <span class="metric-val" id="val-reconfig-mt">--</span>
+            <span class="metric-sub">Immediate surprise latency</span>
+          </div>
+
+          <div class="metric-tile">
+            <span class="metric-label">Adapted MT</span>
+            <span class="metric-val" id="val-adapt-mt">--</span>
+            <span class="metric-sub">Post-swap plateau</span>
+          </div>
+
+          <div class="metric-tile highlight">
+            <span class="metric-label">Habit Slip Spike</span>
+            <span class="metric-val" id="val-slip-spike">--</span>
+            <span class="metric-sub">Negative transfer err %</span>
+          </div>
+
+          <div class="metric-tile">
+            <span class="metric-label">Unlearning Half-Life</span>
+            <span class="metric-val" id="val-half-life">--</span>
+            <span class="metric-sub">Trials to 50% recovery</span>
+          </div>
+
+          <div class="metric-tile">
+            <span class="metric-label">Throughput (TP)</span>
+            <span class="metric-val" id="val-throughput">--</span>
+            <span class="metric-sub">ISO 9241-9 (bits/s)</span>
+          </div>
+
+          <div class="metric-tile">
+            <span class="metric-label">Fitts's Law R²</span>
+            <span class="metric-val" id="val-r2">--</span>
+            <span class="metric-sub">Goodness of fit</span>
+          </div>
+        </div>
+
+        <!-- Analytical Charts Grid -->
+        <div class="charts-grid">
+          <!-- Chart 1: Adaptation Curve -->
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Motor Adaptation Kinetics (Trial vs. MT)</span>
+              <span style="font-size: 0.72rem; color: var(--accent-blue);">Pre vs. Post Perturbation</span>
+            </div>
+            <canvas id="canvas-adaptation" class="chart-canvas"></canvas>
+          </div>
+
+          <!-- Chart 2: Fitts's Law Regression -->
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Fitts's Law Linear Regression (MT = a + b · ID)</span>
+              <span style="font-size: 0.72rem; color: var(--accent-blue);">Shannon Formulation</span>
+            </div>
+            <canvas id="canvas-fitts" class="chart-canvas"></canvas>
+          </div>
+
+          <!-- Chart 3: Spatial Landing Dispersion -->
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Spatial Touch Dispersion on Nav Slots</span>
+              <span style="font-size: 0.72rem; color: #22c55e;">Green: Hit | Red: Slip</span>
+            </div>
+            <canvas id="canvas-landing" class="chart-canvas compact"></canvas>
+          </div>
+
+          <!-- Chart 4: Thumb Reach Ergonomic Comparison -->
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Thumb Reach Ergonomic Penalty (MT & Err %)</span>
+              <span style="font-size: 0.72rem; color: var(--text-dim);">Comfort vs Reach vs Stretch</span>
+            </div>
+            <canvas id="canvas-ergonomics" class="chart-canvas compact"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Comprehensive Research Study Modal -->
+  <div class="modal-overlay" id="analytics-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Empirical Study Methodology & Research Formulation</h2>
+        <button class="btn-close" id="btn-close-analytics">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <h3>1. Research Hypothesis & Objective</h3>
+          <p>
+            When mobile applications reposition habituated navigation bar buttons (such as Instagram displacing <em>Search</em> or <em>Activity</em> to introduce <em>Reels</em> in high-comfort thumb zones), users incur an immediate <strong>negative transfer cost</strong> characterized by a surge in <strong>action slips</strong> (pressing the old slot location) and a <strong>cognitive surprise penalty</strong> (&Delta;MT). This study quantifies the unlearning kinetics, Fitts's Law throughput deterioration, and recovery half-life across thumb reach zones.
+          </p>
+        </div>
+
+        <div>
+          <h3>2. Mathematical Formulations</h3>
+          <p>
+            <strong>Fitts's Law (Shannon formulation - ISO 9241-9):</strong><br>
+            <code>MT = a + b &middot; log2(D / W + 1)</code><br>
+            Where <em>D</em> is Euclidean distance from the resting thumb posture to target centroid, and <em>W</em> is the slot bounding width (72px).
+          </p>
+          <p style="margin-top: 0.5rem;">
+            <strong>Habituation Decay Model:</strong><br>
+            <code>E(t) = E_&infin; + (E_0 - E_&infin;) &middot; e^(-&lambda; &middot; t)</code><br>
+            Half-life of motor schema unlearning: <code>t_half = ln(2) / &lambda;</code>.
+          </p>
+        </div>
+
+        <div>
+          <h3>3. Key Empirical Findings (Instagram Reconfiguration Case)</h3>
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Mean MT (ms)</th>
+                <th>Error Rate (%)</th>
+                <th>Habituation Slips (%)</th>
+                <th>Throughput (bits/s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Baseline (Layout A)</strong></td>
+                <td>441.7 &plusmn; 35.7</td>
+                <td>1.7%</td>
+                <td>0.0%</td>
+                <td>4.48 bps</td>
+              </tr>
+              <tr>
+                <td><strong>Immediate Reconfiguration (Layout B, Trials 31-38)</strong></td>
+                <td>1024.3 &plusmn; 82.4</td>
+                <td>42.2%</td>
+                <td>42.2% (87.5% peak)</td>
+                <td>0.00 bps (collapse)</td>
+              </tr>
+              <tr>
+                <td><strong>Adapted Plateau (Layout B, Trials 45-60)</strong></td>
+                <td>621.8 &plusmn; 50.8</td>
+                <td>2.9%</td>
+                <td>1.0%</td>
+                <td>3.50 bps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3>4. Ethical & IRB Protocol Summary</h3>
+          <p>
+            The experimental apparatus complies with standard HCI ethical guidelines for non-invasive motor interaction testing. Touch telemetry captures coordinate offsets, dwell times, and timestamps without collecting any personally identifiable information (PII).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Module App Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
