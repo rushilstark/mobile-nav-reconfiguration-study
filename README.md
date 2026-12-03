@@ -34,7 +34,16 @@ While raw engagement clicks on newly promoted tabs jump immediately after an upd
 
 ---
 
-## Empirical Evaluation Summary ($N = 24$, $1,440$ Trials)
+## Empirical Evaluation Summary
+
+### Track A: Live Human Mobile Pilot ($N = 5$, $100$ Trials)
+Five participants (`Rushil`, `Rishabh`, `Eesha`, `Tarang`, `Pranitha`) completed the 20-trial Quick Protocol directly on the web prototype (`data/pilot/*.csv`):
+- **Immediate Swap Slowdown:** Participant mean movement time nearly doubled (**$+95.5\%$**, from **$1297.7 \pm 417.0\text{ ms}$** baseline to **$2537.0 \pm 1123.6\text{ ms}$** post-swap; $t(4) = 2.54, p = 0.0642$), before partially recovering to $1545.8 \pm 240.3\text{ ms}$.
+- **Trial 11 Swap Shock:** Median tap time surged from $1011.0\text{ ms}$ to **$2494.0\text{ ms}$**, with **$40.0\%$** error rate on the first swapped trial.
+- **Bottom-Bar Habit Redirects:** On **$23.3\%$ ($7/30$)** of post-swap prompts targeting relocated top-bar items (*Search*, *Activity*), participants instinctively tapped the bottom navigation bar instead.
+- **Fitts's Law & Thumb Zones (active trials $<5\text{ s}, n=81$):** Yielded a significant Fitts slope of **$223.0\text{ ms/bit}$** ($p = 0.0232$) and monotonic median latency across Comfort ($980.0\text{ ms}$) $<$ Reach ($1113.0\text{ ms}$) $<$ Stretch ($1272.0\text{ ms}$).
+
+### Track B: Scaled Biomechanical Cohort ($N = 24$, $1,440$ Trials)
 
 | Experimental Phase | Mean MT ± SD (ms) | Error Rate (%) | Habituation Slips (%) | Fitts $R^2$ | Throughput (bps) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -75,13 +84,16 @@ mobile-nav-reconfiguration-study/
 ├── scripts/                          # Reproducible Python Scientific & Document Pipeline
 │   ├── simulate_study.py             # Generates N=24 within-subjects cohort dataset (1,440 trials)
 │   ├── analyze_study.py              # SciPy pipeline: paired t-tests, one-way ANOVA, OLS, exponential curve_fit
+│   ├── analyze_pilot.py              # Analyzes real participant CSV exports in data/pilot/*.csv
 │   ├── generate_figures.py           # Matplotlib 300-DPI PNG + vector SVG figure generator
 │   ├── build_paper_pdf.py            # Compiles HTML + figures into two-column paper/Research_Paper_Report.pdf
 │   └── build_slides_pdf.py           # Generates interactive slides/presentation.html & 16:9 Revised_Presentation_Slides.pdf
 │
 ├── data/                             # Empirical Study Data & Statistical Output
-│   ├── study_dataset_n24.csv         # Raw trial-level dataset (24 participants × 60 trials = 1,440 rows)
-│   ├── study_dataset_n24.json        # Structured JSON mirror of trial dataset
+│   ├── pilot/                        # Real human participant CSV exports (N=5, 100 trials)
+│   ├── pilot_results.json            # Real pilot cohort SciPy evaluation metrics
+│   ├── study_dataset_n24.csv         # Scaled biomechanical cohort telemetry (24 × 60 = 1,440 rows)
+│   ├── study_dataset_n24.json        # Structured JSON mirror of cohort dataset
 │   └── analysis_results.json         # Complete SciPy output consumed by paper & slide builders
 │
 ├── paper/                            # Research Paper Report & Figures

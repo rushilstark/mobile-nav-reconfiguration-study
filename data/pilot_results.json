@@ -1,0 +1,89 @@
+{
+  "n_participants": 5,
+  "participants": [
+    "Eesha",
+    "Pranitha",
+    "Rishabh",
+    "Rushil",
+    "Tarang"
+  ],
+  "total_trials": 100,
+  "participant_level": {
+    "baseline_mean_mt": 1297.7,
+    "baseline_sd_mt": 417.0,
+    "reconfig_mean_mt": 2537.0,
+    "reconfig_sd_mt": 1123.6,
+    "adapted_mean_mt": 1545.8,
+    "adapted_sd_mt": 240.3,
+    "paired_t_mean": 2.54,
+    "paired_p_mean": 0.0642,
+    "paired_t_median": 2.29,
+    "paired_p_median": 0.0843
+  },
+  "phase_summary": {
+    "baseline": {
+      "n_trials": 50,
+      "n_correct": 43,
+      "mean_mt": 1336.0,
+      "median_mt": 1011.0,
+      "error_rate_pct": 14.0,
+      "direct_habit_slips": 0,
+      "bottom_bar_redirects": 0,
+      "top_prompts_count": 0
+    },
+    "reconfiguration": {
+      "n_trials": 20,
+      "n_correct": 16,
+      "mean_mt": 2542.5,
+      "median_mt": 1712.0,
+      "error_rate_pct": 20.0,
+      "direct_habit_slips": 0,
+      "bottom_bar_redirects": 4,
+      "top_prompts_count": 20
+    },
+    "adaptation": {
+      "n_trials": 30,
+      "n_correct": 25,
+      "mean_mt": 1562.6,
+      "median_mt": 1329.0,
+      "error_rate_pct": 16.7,
+      "direct_habit_slips": 1,
+      "bottom_bar_redirects": 3,
+      "top_prompts_count": 10
+    }
+  },
+  "trial_11": {
+    "mean_mt": 3178.4,
+    "median_mt": 2494.0,
+    "error_rate_pct": 40.0
+  },
+  "post_swap_bottom_redirects": {
+    "count": 7,
+    "total_top_queries": 30,
+    "pct": 23.3
+  },
+  "fitts_trimmed_lt5s": {
+    "n": 81,
+    "intercept": 929.2,
+    "slope": 223.0,
+    "r2": 0.064,
+    "p_val": 0.0232
+  },
+  "zones_trimmed_lt5s": {
+    "comfort": {
+      "n": 21,
+      "mean_mt": 994.8,
+      "median_mt": 980.0
+    },
+    "reach": {
+      "n": 11,
+      "mean_mt": 1650.7,
+      "median_mt": 1113.0
+    },
+    "stretch": {
+      "n": 49,
+      "mean_mt": 1440.3,
+      "median_mt": 1272.0
+    }
+  }
+}
