@@ -153,9 +153,9 @@ body {
    ========================================================================== */
 .main-layout {
   display: grid;
-  grid-template-columns: 460px 1fr;
-  gap: 2rem;
-  padding: 1.5rem;
+  grid-template-columns: 420px 1fr;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
   max-width: 1720px;
   margin: 0 auto;
 }
@@ -195,11 +195,12 @@ body {
 
 /* Phone Mockup Frame */
 .phone-frame {
-  width: 390px;
-  height: 820px;
+  width: 375px;
+  height: min(740px, calc(100vh - 115px));
+  min-height: 540px;
   background: #000;
-  border-radius: 52px;
-  box-shadow: 0 0 0 12px #262626, 0 0 0 14px #404040, var(--shadow-device);
+  border-radius: 46px;
+  box-shadow: 0 0 0 10px #262626, 0 0 0 12px #404040, var(--shadow-device);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -272,13 +273,14 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 1rem;
+  padding: 0 0.75rem;
   z-index: 40;
+  flex-shrink: 0;
 }
 
 .top-nav-logo .brand-font {
   font-family: 'Billabong', cursive, 'Brush Script MT', sans-serif;
-  font-size: 1.75rem;
+  font-size: 1.55rem;
   letter-spacing: -0.01em;
 }
 
@@ -1172,7 +1174,7 @@ body {
     width: 100%;
   }
   .prompt-banner {
-    top: 10px;
+    top: 58px;
   }
   .panel-card {
     padding: 0.85rem;
