@@ -85,6 +85,15 @@ class App {
       canvasLanding: document.getElementById('canvas-landing'),
       canvasErgonomics: document.getElementById('canvas-ergonomics'),
 
+      // Mobile Quick Bar & Complete Card
+      mobilePidInput: document.getElementById('mobile-participant-id'),
+      btnMobileStart: document.getElementById('btn-mobile-start'),
+      btnMobileCsv: document.getElementById('btn-mobile-csv'),
+      mobileCompleteOverlay: document.getElementById('mobile-complete-overlay'),
+      completeSummaryText: document.getElementById('complete-summary-text'),
+      btnCompleteCsv: document.getElementById('btn-complete-csv'),
+      btnCompleteClose: document.getElementById('btn-complete-close'),
+
       // Modals
       analyticsModal: document.getElementById('analytics-modal'),
       btnOpenAnalytics: document.getElementById('btn-open-analytics'),
@@ -161,6 +170,31 @@ class App {
       this.showToast('Simulated complete cohort (N=12 participants, 720 trials)!', 'info');
     });
 
+    // Mobile Quick Start & Complete Overlay
+    if (this.dom.btnMobileStart) {
+      this.dom.btnMobileStart.addEventListener('click', () => {
+        const customId = this.dom.mobilePidInput?.value.trim();
+        if (customId) {
+          this.telemetry.setParticipantInfo({ id: customId.replace(/[^a-zA-Z0-9_-]/g, '_') });
+        }
+        if (this.dom.selectProtocolMode) this.dom.selectProtocolMode.value = '20';
+        this.swapIndex = 10;
+        this.dom.mobileCompleteOverlay?.classList.remove('active');
+        this.studyEngine.startStudy({ baselineTrials: 10, adaptationTrials: 10 });
+      });
+    }
+    if (this.dom.btnMobileCsv) {
+      this.dom.btnMobileCsv.addEventListener('click', () => this.dom.btnExportCSV.click());
+    }
+    if (this.dom.btnCompleteCsv) {
+      this.dom.btnCompleteCsv.addEventListener('click', () => this.dom.btnExportCSV.click());
+    }
+    if (this.dom.btnCompleteClose) {
+      this.dom.btnCompleteClose.addEventListener('click', () => {
+        this.dom.mobileCompleteOverlay?.classList.remove('active');
+      });
+    }
+
     // Export & Clear
     this.dom.btnExportCSV.addEventListener('click', () => {
       const csv = this.telemetry.exportCSV();
@@ -207,6 +241,7 @@ class App {
   handleStudyStateChange(state) {
     switch (state.type) {
       case 'STUDY_STARTED':
+        this.dom.mobileCompleteOverlay?.classList.remove('active');
         this.dom.btnStartStudy.disabled = true;
         this.dom.btnStopStudy.disabled = false;
         this.dom.promptBanner.style.display = 'flex';
@@ -253,6 +288,17 @@ class App {
         this.showToast('Study Completed! Telemetry recorded and analyzed.', 'success');
         this.updateMetricsUI();
         this.renderAllCharts();
+        if (this.dom.mobileCompleteOverlay && state.summary) {
+          const s = state.summary;
+          if (this.dom.completeSummaryText) {
+            this.dom.completeSummaryText.innerHTML =
+              `Baseline: <strong>${s.baseline.meanMT} ms</strong> &bull; ` +
+              `Post-Swap: <strong>${s.reconfiguration.meanMT} ms</strong> &bull; ` +
+              `Habit Slips: <strong>${s.reconfiguration.habitSlipRate}%</strong><br>` +
+              `Download your CSV below and send it back.`;
+          }
+          this.dom.mobileCompleteOverlay.classList.add('active');
+        }
         break;
 
       case 'STUDY_STOPPED':

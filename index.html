@@ -41,6 +41,13 @@
 
     <!-- Left Column: Realistic Interactive Mobile Device -->
     <section class="simulator-panel">
+      <!-- Mobile Participant Quick-Start Bar (shown on actual phones) -->
+      <div class="mobile-quick-bar" id="mobile-quick-bar">
+        <input type="text" id="mobile-participant-id" class="mobile-pid-input" placeholder="Your Name / ID (e.g. P01)" aria-label="Participant ID">
+        <button class="btn btn-primary mobile-start-btn" id="btn-mobile-start">Start 20-Tap Study</button>
+        <button class="btn btn-secondary mobile-csv-btn" id="btn-mobile-csv">CSV</button>
+      </div>
+
       <div class="device-frame-wrapper">
         <div class="phone-frame iphone15" id="phone-frame">
           <!-- Top Phone Status Bar -->
@@ -66,6 +73,18 @@
               </div>
               <div class="progress-track">
                 <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- In-Screen Study Complete Card -->
+            <div class="mobile-complete-overlay" id="mobile-complete-overlay">
+              <div class="complete-card">
+                <h3>Study Complete!</h3>
+                <p id="complete-summary-text">Thanks for participating. Export your CSV below and send it back.</p>
+                <div class="complete-actions">
+                  <button class="btn btn-primary" id="btn-complete-csv">Download My CSV</button>
+                  <button class="btn btn-secondary" id="btn-complete-close">View Dashboard</button>
+                </div>
               </div>
             </div>
 

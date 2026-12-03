@@ -1027,3 +1027,128 @@ body {
   color: #fff;
   font-weight: 600;
 }
+
+/* ==========================================================================
+   Mobile Phone Native Experience (Friends testing on real smartphones)
+   ========================================================================== */
+.mobile-quick-bar {
+  display: none;
+  width: 100%;
+  gap: 0.45rem;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+.mobile-pid-input {
+  flex: 1;
+  min-width: 90px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.mobile-start-btn, .mobile-csv-btn {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.mobile-complete-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.86);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 80;
+}
+
+.mobile-complete-overlay.active {
+  display: flex;
+}
+
+.complete-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent-blue);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.complete-card h3 {
+  color: #4ade80;
+  font-size: 1.15rem;
+}
+
+.complete-card p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.complete-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 0.65rem 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .header-title-group h1 {
+    font-size: 0.95rem;
+  }
+  .header-badges {
+    display: none;
+  }
+  .header-actions .btn {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.75rem;
+  }
+  .main-layout {
+    padding: 0.5rem;
+    gap: 1rem;
+  }
+  .mobile-quick-bar {
+    display: flex;
+  }
+  .device-frame-wrapper {
+    width: 100%;
+  }
+  .phone-frame,
+  .phone-frame.pixel8,
+  .phone-frame.flat {
+    width: 100%;
+    max-width: 430px;
+    height: calc(100dvh - 132px);
+    min-height: 520px;
+    border-radius: 14px;
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+  }
+  .phone-status-bar {
+    display: none;
+  }
+  .phone-screen {
+    margin-top: 0;
+  }
+  .prompt-banner {
+    top: 10px;
+  }
+}
